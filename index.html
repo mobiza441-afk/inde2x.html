@@ -4,75 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0912">
 <title>Bypass2459CH</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- display:flex;align-items:center;
- justify-content:center;
- background:#0b0912;color:white;
- font-family:Arial,sans-serif;
- padding:20px;
+*{
+ box-sizing:border-box;
 }
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#0b0912;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
 .container{
- width:100%;max-width:440px;
+ width:100%;
+ max-width:460px;
  background:#15121f;
  border:1px solid #33264d;
  border-radius:20px;
  padding:25px;
  box-shadow:0 0 35px #7029bd30;
 }
+
 .logo{
- display:flex;align-items:center;
- gap:12px;font-size:20px;
- font-weight:bold;color:#c4a2ff;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:20px;
+ font-weight:bold;
+ color:#c4a2ff;
 }
+
 .icon{
- background:#762bea;padding:12px;
+ background:#762bea;
+ padding:12px;
  border-radius:12px;
 }
+
 h1{
- text-align:center;margin-top:35px;
- font-size:30px;color:#b98aff;
+ text-align:center;
+ margin-top:35px;
+ font-size:30px;
+ color:#b98aff;
 }
+
 .subtitle{
- text-align:center;color:#888;
- font-size:12px;margin-bottom:30px;
+ text-align:center;
+ color:#888;
+ font-size:12px;
+ margin-bottom:30px;
+ letter-spacing:2px;
 }
-label{font-size:13px;color:#aaa}
+
+label{
+ font-size:13px;
+ color:#aaa;
+}
+
 input{
- width:100%;padding:15px;
+ width:100%;
+ padding:15px;
  margin-top:10px;
  border:1px solid #49365f;
  border-radius:10px;
- background:#211b2d;color:white;
- outline:none;font-size:14px;
+ background:#211b2d;
+ color:white;
+ outline:none;
+ font-size:14px;
 }
-input:focus{border-color:#a36aff}
+
+input:focus{
+ border-color:#a36aff;
+}
+
 button{
- width:100%;padding:15px;
- border:0;border-radius:10px;
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
  background:linear-gradient(90deg,#7027d8,#a34cff);
- color:white;font-weight:bold;
- font-size:15px;margin-top:15px;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ margin-top:15px;
  cursor:pointer;
 }
-button:active{opacity:.8}
+
+button:disabled{
+ opacity:.5;
+}
+
 .result{
- display:none;margin-top:20px;
- padding:15px;border-radius:10px;
+ display:none;
+ margin-top:20px;
+ padding:15px;
+ border-radius:10px;
  background:#211b2d;
  overflow-wrap:anywhere;
 }
-.copy{background:#393047}
+
+.result-title{
+ color:#b98aff;
+ font-weight:bold;
+ margin-bottom:12px;
+}
+
+.destination{
+ background:#15121f;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+ font-size:13px;
+ overflow-wrap:anywhere;
+ color:#ddd;
+}
+
+.copy{
+ background:#393047;
+}
+
+.open{
+ background:#6330a3;
+}
+
 .footer{
- text-align:center;color:#666;
- font-size:11px;margin-top:30px;
+ text-align:center;
+ color:#666;
+ font-size:11px;
+ margin-top:30px;
+}
+
+.status{
+ font-size:13px;
+ color:#aaa;
+ margin-top:12px;
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
  <div class="logo">
@@ -81,26 +160,49 @@ button:active{opacity:.8}
  </div>
 
  <h1>LINK BYPASS</h1>
+
  <div class="subtitle">
-  FAST LINK CHECKER
+  LINKVERTISE CHECKER
  </div>
 
  <label>วาง Linkvertise URL</label>
- <input id="url" type="url"
- placeholder="https://linkvertise.com/...">
 
- <button onclick="checkLink()">
+ <input
+  id="url"
+  type="url"
+  placeholder="https://linkvertise.com/..."
+ >
+
+ <button id="checkButton" onclick="checkLink()">
   ตรวจสอบลิงก์
  </button>
 
  <div class="result" id="result">
-  <div id="message"></div>
-  <button class="copy" onclick="copyLink()">
-   คัดลอก URL
-  </button>
-  <button onclick="openLink()">
-   เปิดลิงก์
-  </button>
+
+  <div class="result-title">
+   ผลการตรวจสอบ
+  </div>
+
+  <div id="message" class="status"></div>
+
+  <div id="destinationBox" style="display:none">
+
+   <div class="status">
+    Destination URL
+   </div>
+
+   <div class="destination" id="destination"></div>
+
+   <button class="copy" onclick="copyLink()">
+    คัดลอกลิงก์ปลายทาง
+   </button>
+
+   <button class="open" onclick="openLink()">
+    เปิดลิงก์ปลายทาง
+   </button>
+
+  </div>
+
  </div>
 
  <div class="footer">
@@ -110,60 +212,173 @@ button:active{opacity:.8}
 </div>
 
 <script>
-let currentURL="";
 
-function checkLink(){
- const input=document.getElementById("url").value.trim();
- const result=document.getElementById("result");
- const message=document.getElementById("message");
+let currentURL = "";
 
- try{
-  const parsed=new URL(input);
+function isAllowedURL(url){
 
-  if(!["linkvertise.com","www.linkvertise.com",
-       "direct-link.net","www.direct-link.net"]
-       .includes(parsed.hostname)){
-   throw new Error("ไม่ใช่ URL ที่รองรับ");
-  }
+ const allowed = [
+  "linkvertise.com",
+  "www.linkvertise.com",
+  "direct-link.net",
+  "www.direct-link.net"
+ ];
 
-  if(parsed.protocol!=="https:"){
-   throw new Error("ต้องใช้ HTTPS");
-  }
+ return (
+  url.protocol === "https:" &&
+  allowed.includes(url.hostname)
+ );
 
-  currentURL=parsed.href;
-  message.innerHTML=
-   "<b style='color:#a879ff'>✓ ตรวจพบ Linkvertise</b><br><br>"+
-   "URL: "+escapeHTML(currentURL)+"<br><br>"+
-   "ลิงก์ผ่านการตรวจสอบรูปแบบแล้ว";
-
-  result.style.display="block";
-
- }catch(e){
-  message.innerHTML=
-   "<span style='color:#ff7777'>✕ "+escapeHTML(e.message)+"</span>";
-  result.style.display="block";
- }
 }
 
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
- }[c]));
+async function checkLink(){
+
+ const input =
+  document.getElementById("url").value.trim();
+
+ const result =
+  document.getElementById("result");
+
+ const message =
+  document.getElementById("message");
+
+ const destinationBox =
+  document.getElementById("destinationBox");
+
+ const destination =
+  document.getElementById("destination");
+
+ const button =
+  document.getElementById("checkButton");
+
+ result.style.display = "block";
+ destinationBox.style.display = "none";
+ currentURL = "";
+
+ let parsed;
+
+ try{
+
+  parsed = new URL(input);
+
+  if(!isAllowedURL(parsed)){
+   throw new Error("กรุณาใส่ Linkvertise URL ที่ถูกต้อง");
+  }
+
+ }catch(error){
+
+  message.textContent = error.message;
+  message.style.color = "#ff7777";
+  return;
+
+ }
+
+ button.disabled = true;
+ button.textContent = "กำลังตรวจสอบ...";
+
+ message.textContent = "กำลังตรวจสอบ Redirect...";
+ message.style.color = "#b98aff";
+
+ try{
+
+  const endpoint =
+   "https://api.allorigins.win/raw?url=" +
+   encodeURIComponent(parsed.href);
+
+  const response = await fetch(endpoint);
+
+  if(!response.ok){
+   throw new Error("ไม่สามารถตรวจสอบ URL ได้");
+  }
+
+  const html = await response.text();
+
+  const match = html.match(
+   /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^;]+;\s*url=([^"']+)/i
+  );
+
+  if(match){
+
+   const found = new URL(
+    match[1].trim(),
+    parsed.href
+   );
+
+   if(
+    found.protocol === "https:" &&
+    !["linkvertise.com","www.linkvertise.com",
+       "direct-link.net","www.direct-link.net"]
+       .includes(found.hostname)
+   ){
+
+    currentURL = found.href;
+
+    destination.textContent = currentURL;
+
+    destinationBox.style.display = "block";
+
+    message.textContent =
+     "พบ Redirect URL สาธารณะ";
+
+    message.style.color = "#70e0a0";
+
+   }else{
+
+    message.textContent =
+     "พบ Redirect แต่ยังไม่พบปลายทางภายนอก";
+
+   }
+
+  }else{
+
+   message.textContent =
+    "ตรวจพบ Linkvertise แต่ไม่พบปลายทางใน HTML สาธารณะ";
+
+  }
+
+ }catch(error){
+
+  message.textContent =
+   "ตรวจสอบไม่สำเร็จ: " + error.message;
+
+  message.style.color = "#ff7777";
+
+ }finally{
+
+  button.disabled = false;
+  button.textContent = "ตรวจสอบลิงก์";
+
+ }
+
 }
 
 function copyLink(){
- if(currentURL){
-  navigator.clipboard.writeText(currentURL);
-  alert("คัดลอกลิงก์แล้ว");
- }
+
+ if(!currentURL) return;
+
+ navigator.clipboard.writeText(currentURL)
+  .then(()=>{
+   alert("คัดลอกลิงก์แล้ว");
+  })
+  .catch(()=>{
+   alert("ไม่สามารถคัดลอกได้");
+  });
+
 }
 
 function openLink(){
- if(currentURL){
-  window.open(currentURL,"_blank","noopener,noreferrer");
- }
+
+ if(!currentURL) return;
+
+ window.open(
+  currentURL,
+  "_blank",
+  "noopener,noreferrer"
+ );
+
 }
+
 </script>
+
 </body>
 </html>
