@@ -3,149 +3,109 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0912">
-<title>Bypass2459CH</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<title>Ad-Link Bypasser</title>
 
 <style>
-*{
- box-sizing:border-box;
+* {
+  box-sizing: border-box;
 }
 
-body{
- margin:0;
- min-height:100vh;
- padding:20px;
- display:flex;
- justify-content:center;
- align-items:center;
- background:#0b0912;
- color:white;
- font-family:Arial,sans-serif;
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b1020;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
 
-.container{
- width:100%;
- max-width:460px;
- background:#15121f;
- border:1px solid #33264d;
- border-radius:20px;
- padding:25px;
- box-shadow:0 0 35px #7029bd30;
+.container {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 22px;
+  background: #151d32;
+  border: 1px solid #263653;
+  border-radius: 18px;
 }
 
-.logo{
- display:flex;
- align-items:center;
- gap:12px;
- font-size:20px;
- font-weight:bold;
- color:#c4a2ff;
+h2 {
+  text-align: center;
+  color: #55aaff;
 }
 
-.icon{
- background:#762bea;
- padding:12px;
- border-radius:12px;
+.description {
+  text-align: center;
+  color: #aab7ce;
+  font-size: 13px;
 }
 
-h1{
- text-align:center;
- margin-top:35px;
- font-size:30px;
- color:#b98aff;
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 10px;
+  border: 1px solid #354768;
+  background: #0b1428;
+  color: white;
+  outline: none;
 }
 
-.subtitle{
- text-align:center;
- color:#888;
- font-size:12px;
- margin-bottom:30px;
- letter-spacing:2px;
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #2588ff;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
 }
 
-label{
- font-size:13px;
- color:#aaa;
+button:disabled {
+  opacity: .5;
 }
 
-input{
- width:100%;
- padding:15px;
- margin-top:10px;
- border:1px solid #49365f;
- border-radius:10px;
- background:#211b2d;
- color:white;
- outline:none;
- font-size:14px;
+.result {
+  margin-top: 22px;
+  padding: 15px;
+  background: #0c1529;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
 }
 
-input:focus{
- border-color:#a36aff;
+.label {
+  color: #70baff;
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:linear-gradient(90deg,#7027d8,#a34cff);
- color:white;
- font-weight:bold;
- font-size:15px;
- margin-top:15px;
- cursor:pointer;
+.url {
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-button:disabled{
- opacity:.5;
+.step {
+  padding: 12px;
+  margin-top: 9px;
+  background: #1c2941;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
 }
 
-.result{
- display:none;
- margin-top:20px;
- padding:15px;
- border-radius:10px;
- background:#211b2d;
- overflow-wrap:anywhere;
+.status {
+  margin-top: 15px;
+  color: #ffc15c;
+  font-size: 13px;
 }
 
-.result-title{
- color:#b98aff;
- font-weight:bold;
- margin-bottom:12px;
+.copy {
+  background: #168b65;
 }
 
-.destination{
- background:#15121f;
- padding:12px;
- border-radius:8px;
- margin-top:10px;
- font-size:13px;
- overflow-wrap:anywhere;
- color:#ddd;
-}
-
-.copy{
- background:#393047;
-}
-
-.open{
- background:#6330a3;
-}
-
-.footer{
- text-align:center;
- color:#666;
- font-size:11px;
- margin-top:30px;
-}
-
-.status{
- font-size:13px;
- color:#aaa;
- margin-top:12px;
+.hidden {
+  display: none;
 }
 </style>
 </head>
@@ -154,230 +114,163 @@ button:disabled{
 
 <div class="container">
 
- <div class="logo">
-  <div class="icon">⚡</div>
-  Bypass2459CH
- </div>
+<h2>Ad-Link Bypasser</h2>
 
- <h1>LINK BYPASS</h1>
+<p class="description">
+ตรวจสอบ Redirect และค้นหา URL ปลายทาง
+</p>
 
- <div class="subtitle">
-  LINKVERTISE CHECKER
- </div>
-
- <label>วาง Linkvertise URL</label>
-
- <input
-  id="url"
+<input
+  id="link"
   type="url"
-  placeholder="https://linkvertise.com/..."
- >
+  placeholder="วางลิงก์ Shortlink ที่นี่"
+>
 
- <button id="checkButton" onclick="checkLink()">
-  ตรวจสอบลิงก์
- </button>
+<button id="check" onclick="startCheck()">
+ตรวจสอบลิงก์
+</button>
 
- <div class="result" id="result">
+<div id="status" class="status"></div>
 
-  <div class="result-title">
-   ผลการตรวจสอบ
+<div id="output" class="hidden">
+
+  <div class="result">
+    <div class="label">Destination URL</div>
+    <div id="destination" class="url"></div>
+
+    <button class="copy"
+      onclick="copyDestination()">
+      คัดลอก URL ปลายทาง
+    </button>
   </div>
 
-  <div id="message" class="status"></div>
-
-  <div id="destinationBox" style="display:none">
-
-   <div class="status">
-    Destination URL
-   </div>
-
-   <div class="destination" id="destination"></div>
-
-   <button class="copy" onclick="copyLink()">
-    คัดลอกลิงก์ปลายทาง
-   </button>
-
-   <button class="open" onclick="openLink()">
-    เปิดลิงก์ปลายทาง
-   </button>
-
+  <div class="result">
+    <div class="label">Redirect History</div>
+    <div id="history"></div>
   </div>
 
- </div>
-
- <div class="footer">
-  BYPASS2459CH © 2026
- </div>
-
+</div>
 </div>
 
 <script>
+const API_ENDPOINT = "/api/resolve";
 
-let currentURL = "";
-
-function isAllowedURL(url){
-
- const allowed = [
-  "linkvertise.com",
-  "www.linkvertise.com",
-  "direct-link.net",
-  "www.direct-link.net"
- ];
-
- return (
-  url.protocol === "https:" &&
-  allowed.includes(url.hostname)
- );
-
+function validURL(value) {
+  try {
+    const u = new URL(value);
+    return (
+      u.protocol === "https:" ||
+      u.protocol === "http:"
+    );
+  } catch {
+    return false;
+  }
 }
 
-async function checkLink(){
+async function startCheck() {
 
- const input =
-  document.getElementById("url").value.trim();
+  const input =
+    document.getElementById("link").value.trim();
 
- const result =
-  document.getElementById("result");
+  const button =
+    document.getElementById("check");
 
- const message =
-  document.getElementById("message");
+  const status =
+    document.getElementById("status");
 
- const destinationBox =
-  document.getElementById("destinationBox");
+  const output =
+    document.getElementById("output");
 
- const destination =
-  document.getElementById("destination");
-
- const button =
-  document.getElementById("checkButton");
-
- result.style.display = "block";
- destinationBox.style.display = "none";
- currentURL = "";
-
- let parsed;
-
- try{
-
-  parsed = new URL(input);
-
-  if(!isAllowedURL(parsed)){
-   throw new Error("กรุณาใส่ Linkvertise URL ที่ถูกต้อง");
+  if (!validURL(input)) {
+    status.textContent =
+      "กรุณาใส่ URL ที่ถูกต้อง";
+    return;
   }
 
- }catch(error){
+  button.disabled = true;
+  output.classList.add("hidden");
+  status.textContent = "กำลังตรวจสอบ Redirect...";
 
-  message.textContent = error.message;
-  message.style.color = "#ff7777";
-  return;
+  try {
 
- }
+    const response = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        url: input
+      })
+    });
 
- button.disabled = true;
- button.textContent = "กำลังตรวจสอบ...";
+    const data = await response.json();
 
- message.textContent = "กำลังตรวจสอบ Redirect...";
- message.style.color = "#b98aff";
+    if (!response.ok) {
+      throw new Error(
+        data.error || "ตรวจสอบไม่สำเร็จ"
+      );
+    }
 
- try{
+    if (!validURL(data.destination)) {
+      throw new Error("URL ปลายทางไม่ถูกต้อง");
+    }
 
-  const endpoint =
-   "https://api.allorigins.win/raw?url=" +
-   encodeURIComponent(parsed.href);
+    document.getElementById("destination")
+      .textContent = data.destination;
 
-  const response = await fetch(endpoint);
+    const history =
+      document.getElementById("history");
 
-  if(!response.ok){
-   throw new Error("ไม่สามารถตรวจสอบ URL ได้");
-  }
+    history.innerHTML = "";
 
-  const html = await response.text();
+    data.history.forEach((url, index) => {
 
-  const match = html.match(
-   /<meta[^>]+http-equiv=["']refresh["'][^>]+content=["'][^;]+;\s*url=([^"']+)/i
-  );
+      const item = document.createElement("div");
 
-  if(match){
+      item.className = "step";
 
-   const found = new URL(
-    match[1].trim(),
-    parsed.href
-   );
+      const label = document.createElement("b");
+      label.textContent = "ขั้นตอน " + (index + 1);
 
-   if(
-    found.protocol === "https:" &&
-    !["linkvertise.com","www.linkvertise.com",
-       "direct-link.net","www.direct-link.net"]
-       .includes(found.hostname)
-   ){
+      const content = document.createElement("div");
+      content.textContent = url;
 
-    currentURL = found.href;
+      item.append(label, content);
+      history.appendChild(item);
+    });
 
-    destination.textContent = currentURL;
+    output.classList.remove("hidden");
 
-    destinationBox.style.display = "block";
+    status.textContent =
+      "ตรวจสอบเสร็จสิ้น";
 
-    message.textContent =
-     "พบ Redirect URL สาธารณะ";
+  } catch (error) {
 
-    message.style.color = "#70e0a0";
+    status.textContent =
+      "ตรวจสอบไม่สำเร็จ: " + error.message;
 
-   }else{
+  } finally {
 
-    message.textContent =
-     "พบ Redirect แต่ยังไม่พบปลายทางภายนอก";
-
-   }
-
-  }else{
-
-   message.textContent =
-    "ตรวจพบ Linkvertise แต่ไม่พบปลายทางใน HTML สาธารณะ";
+    button.disabled = false;
 
   }
-
- }catch(error){
-
-  message.textContent =
-   "ตรวจสอบไม่สำเร็จ: " + error.message;
-
-  message.style.color = "#ff7777";
-
- }finally{
-
-  button.disabled = false;
-  button.textContent = "ตรวจสอบลิงก์";
-
- }
-
 }
 
-function copyLink(){
+async function copyDestination() {
 
- if(!currentURL) return;
+  const value =
+    document.getElementById("destination")
+      .textContent;
 
- navigator.clipboard.writeText(currentURL)
-  .then(()=>{
-   alert("คัดลอกลิงก์แล้ว");
-  })
-  .catch(()=>{
-   alert("ไม่สามารถคัดลอกได้");
-  });
-
+  try {
+    await navigator.clipboard.writeText(value);
+    document.getElementById("status")
+      .textContent = "คัดลอกเรียบร้อย";
+  } catch {
+    document.getElementById("status")
+      .textContent = "ไม่สามารถคัดลอกได้";
+  }
 }
-
-function openLink(){
-
- if(!currentURL) return;
-
- window.open(
-  currentURL,
-  "_blank",
-  "noopener,noreferrer"
- );
-
-}
-
 </script>
 
 </body>
