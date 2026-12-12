@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bypass2459CH</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;
+ justify-content:center;
+ background:#0b0912;color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.container{
+ width:100%;max-width:440px;
+ background:#15121f;
+ border:1px solid #33264d;
+ border-radius:20px;
+ padding:25px;
+ box-shadow:0 0 35px #7029bd30;
+}
+.logo{
+ display:flex;align-items:center;
+ gap:12px;font-size:20px;
+ font-weight:bold;color:#c4a2ff;
+}
+.icon{
+ background:#762bea;padding:12px;
+ border-radius:12px;
+}
+h1{
+ text-align:center;margin-top:35px;
+ font-size:30px;color:#b98aff;
+}
+.subtitle{
+ text-align:center;color:#888;
+ font-size:12px;margin-bottom:30px;
+}
+label{font-size:13px;color:#aaa}
+input{
+ width:100%;padding:15px;
+ margin-top:10px;
+ border:1px solid #49365f;
+ border-radius:10px;
+ background:#211b2d;color:white;
+ outline:none;font-size:14px;
+}
+input:focus{border-color:#a36aff}
+button{
+ width:100%;padding:15px;
+ border:0;border-radius:10px;
+ background:linear-gradient(90deg,#7027d8,#a34cff);
+ color:white;font-weight:bold;
+ font-size:15px;margin-top:15px;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.result{
+ display:none;margin-top:20px;
+ padding:15px;border-radius:10px;
+ background:#211b2d;
+ overflow-wrap:anywhere;
+}
+.copy{background:#393047}
+.footer{
+ text-align:center;color:#666;
+ font-size:11px;margin-top:30px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+ <div class="logo">
+  <div class="icon">⚡</div>
+  Bypass2459CH
+ </div>
+
+ <h1>LINK BYPASS</h1>
+ <div class="subtitle">
+  FAST LINK CHECKER
+ </div>
+
+ <label>วาง Linkvertise URL</label>
+ <input id="url" type="url"
+ placeholder="https://linkvertise.com/...">
+
+ <button onclick="checkLink()">
+  ตรวจสอบลิงก์
+ </button>
+
+ <div class="result" id="result">
+  <div id="message"></div>
+  <button class="copy" onclick="copyLink()">
+   คัดลอก URL
+  </button>
+  <button onclick="openLink()">
+   เปิดลิงก์
+  </button>
+ </div>
+
+ <div class="footer">
+  BYPASS2459CH © 2026
+ </div>
+
+</div>
+
+<script>
+let currentURL="";
+
+function checkLink(){
+ const input=document.getElementById("url").value.trim();
+ const result=document.getElementById("result");
+ const message=document.getElementById("message");
+
+ try{
+  const parsed=new URL(input);
+
+  if(!["linkvertise.com","www.linkvertise.com",
+       "direct-link.net","www.direct-link.net"]
+       .includes(parsed.hostname)){
+   throw new Error("ไม่ใช่ URL ที่รองรับ");
+  }
+
+  if(parsed.protocol!=="https:"){
+   throw new Error("ต้องใช้ HTTPS");
+  }
+
+  currentURL=parsed.href;
+  message.innerHTML=
+   "<b style='color:#a879ff'>✓ ตรวจพบ Linkvertise</b><br><br>"+
+   "URL: "+escapeHTML(currentURL)+"<br><br>"+
+   "ลิงก์ผ่านการตรวจสอบรูปแบบแล้ว";
+
+  result.style.display="block";
+
+ }catch(e){
+  message.innerHTML=
+   "<span style='color:#ff7777'>✕ "+escapeHTML(e.message)+"</span>";
+  result.style.display="block";
+ }
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function copyLink(){
+ if(currentURL){
+  navigator.clipboard.writeText(currentURL);
+  alert("คัดลอกลิงก์แล้ว");
+ }
+}
+
+function openLink(){
+ if(currentURL){
+  window.open(currentURL,"_blank","noopener,noreferrer");
+ }
+}
+</script>
+</body>
+</html>
